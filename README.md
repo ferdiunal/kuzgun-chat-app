@@ -1,50 +1,71 @@
-# Welcome to your Expo app 👋
+# Kuzgun
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Kuzgun, React Native (Expo) ve Go kullanılarak geliştirilmiş bir mobil sohbet uygulamasıdır. Temel mesajlaşma işlevlerinin yanı sıra kullanıcıların çevrimiçi durumlarını takip etme özelliğine sahiptir.
 
-## Get started
+## Özellikler
 
-1. Install dependencies
+- **Mesajlaşma:** WebSocket üzerinden anlık mesaj gönderimi ve alımı.
+- **Kullanıcı Durumu:** Sohbet listesinde kullanıcıların online/offline durumunun görüntülenmesi.
+- **Kimlik Doğrulama:** Giriş yapma ve kayıt olma işlemleri.
+- **Bildirimler:** Uygulama içi bildirim gösterimi.
 
-   ```bash
-   npm install
-   ```
+## Teknolojiler
 
-2. Start the app
+Projede kullanılan temel kütüphane ve araçlar:
 
-   ```bash
-   npx expo start
-   ```
+### Mobil Uygulama (Frontend)
+- **React Native / Expo:** Mobil uygulama altyapısı.
+- **NativeWind:** Arayüz stillendirmesi (TailwindCSS tabanlı).
+- **Zustand:** State yönetimi.
+- **Expo Router:** Sayfa yönlendirmeleri.
+- **Axios:** API istekleri.
 
-In the output, you'll find options to open the app in a
+### Sunucu (Backend)
+- **Go (Golang):** Backend dili.
+- **Fiber:** Web framework.
+- **Ent:** Veritabanı ORM'i.
+- **PostgreSQL:** Veritabanı.
+- **WebSocket:** Anlık iletişim protokolü.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Kurulum
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Projeyi çalıştırmak için aşağıdaki adımları izleyebilirsiniz.
 
-## Get a fresh project
+### 1. Hazırlık
+- Bilgisayarınızda Node.js, Go ve PostgreSQL kurulu olmalıdır.
+- Mobil uygulamayı test etmek için telefonunuzda Expo Go uygulaması veya bilgisayarınızda bir simülatör bulunmalıdır.
 
-When you're ready, run:
+### 2. Backend'i Başlatma
+
+Terminalde backend klasörüne gidin:
 
 ```bash
-npm run reset-project
+cd backend
+go mod download
+make run
+```
+*Not: Veritabanı ayarlarının `config` veya çevre değişkenlerinde yapılı olduğundan emin olun.*
+
+### 3. Mobil Uygulamayı Başlatma
+
+Yeni bir terminal sekmesinde chat-app klasörüne gidin:
+
+```bash
+cd chat-app
+npm install 
+# veya
+bun install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Uygulamayı çalıştırın:
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 4. Test
+Ekranda çıkan QR kodu telefonunuzla taratarak veya simülatör seçeneğini kullanarak uygulamayı başlatabilirsiniz.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Lisans
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Bu proje MIT lisansı ile sunulmaktadır.
