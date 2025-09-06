@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 19, 127, 236;
+    --background: 255, 255, 255;
+    --foreground: 10, 10, 11;
+    --card: 249, 250, 251;
+    --card-foreground: 10, 10, 11;
+    --border: 229, 231, 235;
+    --muted: 161, 161, 170;
+    --muted-foreground: 113, 113, 122;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 10, 10, 11;
+      --foreground: 255, 255, 255;
+      --card: 18, 18, 18;
+      --card-foreground: 255, 255, 255;
+      --border: 31, 31, 31;
+      --muted: 63, 63, 70;
+      --muted-foreground: 161, 161, 170;
+    }
+  }
+}
